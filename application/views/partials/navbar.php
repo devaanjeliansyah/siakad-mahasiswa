@@ -12,18 +12,41 @@
 
         <!-- Logo -->
         <a class="navbar-brand fw-bold"
-           href="<?= site_url('dashboard'); ?>">
+           href="<?= site_url(
+               $this->session->userdata('admin_logged_in')
+               ? 'dashboard'
+               : 'mahasiswa'
+           ); ?>">
             <span class="text-primary">Lah</span>Dashboard
         </a>
 
-        <!-- Informasi Administrator -->
+        <!-- Informasi Pengguna -->
         <div class="ms-auto d-flex align-items-center gap-2 gap-sm-3">
 
-            <span class="text-secondary small d-none d-sm-inline">
-                Administrator
+            <?php
+            $nama_pengguna = $this->session->userdata('admin_logged_in')
+                ? 'Administrator'
+                : $this->session->userdata('nama');
+
+            $nama_pengguna = $nama_pengguna ?: 'Pengguna';
+            ?>
+
+            <span class="text-secondary small">
+                <?= html_escape($nama_pengguna); ?>
             </span>
 
-            <div class="profile-circle">A</div>
+            <div class="profile-circle">
+                <?= strtoupper(substr($nama_pengguna, 0, 1)); ?>
+            </div>
+
+            <a href="<?= site_url(
+                $this->session->userdata('admin_logged_in')
+                ? 'admin_login/logout'
+                : 'login/logout'
+            ); ?>" class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </a>
 
         </div>
 

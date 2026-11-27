@@ -54,6 +54,14 @@
                         <?= form_error('jurusan', '<small class="text-danger">', '</small>'); ?>
                     </div>
 
+                    <div class="mb-3">
+                        <label class="form-label">Semester</label>
+                        <input type="number" name="semester" class="form-control"
+                               min="1" max="14"
+                               value="<?= set_value('semester', $mahasiswa['semester']); ?>" required>
+                        <?= form_error('semester', '<small class="text-danger">', '</small>'); ?>
+                    </div>
+
                     <div class="mb-4">
                         <label class="form-label">Status</label>
                         <select name="status" class="form-select" required>

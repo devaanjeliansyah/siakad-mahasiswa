@@ -48,7 +48,16 @@
                             >
                             <?= form_error('nim', '<small class="text-danger">', '</small>'); ?>
                         </div>
-
+                        <div class="mb-3">
+                            <label class="form-label">Password Mahasiswa</label>
+                            <input
+                                type="password"
+                                name="password"
+                                class="form-control"
+                                placeholder="Masukkan password mahasiswa"
+                                required
+                            >
+                        </div>
                         <div class="mb-3">
                             <label class="form-label">Nama Mahasiswa</label>
                             <input

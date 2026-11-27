@@ -58,4 +58,11 @@ public function delete($id)
                 ->where('id', $id)
                 ->delete('mahasiswa');
 }
+public function get_by_nim($nim)
+{
+    return $this->db
+                ->where('nim', $nim)
+                ->get('mahasiswa')
+                ->row_array();
+}
 }
